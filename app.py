@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 import pickle
 import jwt
 import urllib3
-from flask import Flask, request
+from flask import Flask, request, escape
 import json  # Added for safe deserialization
 
 # Flask application
@@ -59,8 +59,8 @@ def index():
 @app.route('/greet')
 def greet():
     name = request.args.get('name')
-    # Vulnerable to XSS, input is reflected without validation or sanitization
-    return f"Hello, {name}!"
+    # Fixed: escape input to prevent XSS
+    return f"Hello, {escape(name)}!"
 
 # 8. **Insecure Deserialization**
 def insecure_deserialize(data):
